@@ -15,6 +15,7 @@
         }
     },
     "scripts": {
-        "test": "@php tests/smoke.php"
+        "test": "@php tests/smoke.php",
+        "test:online": "@php tests/online.php"
     }
 }

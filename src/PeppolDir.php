@@ -215,7 +215,8 @@ final class PeppolDir
                 foreach ($answers as $record) {
                     if (($record['type'] ?? null) === 35
                         && rtrim(strtolower($record['name'] ?? ''), '.') === $name
-                        && preg_match('~\A([0-9]+)\s+([0-9]+)\s+"u"\s+"meta:smp"\s+"!\^\.\*\$!(https://[^!\s"]+)!"\s+\.\z~i', $record['data'] ?? '', $m)) {
+                        // Cloudflare vracia polia v uvodzovkach, Google bez nich; regexp je `!.*!` alebo `!^.*$!`.
+                        && preg_match('~\A([0-9]+)\s+([0-9]+)\s+"?u"?\s+"?meta:smp"?\s+"?!(?:\^\.\*\$|\.\*)!(https://[^!\s"]+)!"?\s+\.\z~i', $record['data'] ?? '', $m)) {
                         $candidates[] = [(int) $m[1], (int) $m[2], $m[3]];
                     }
                 }
