@@ -1,0 +1,20 @@
+{
+    "name": "santa77/peppol-dir",
+    "description": "Live Peppol recipient lookup for Slovak DIČ and company names",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "ext-curl": "*",
+        "ext-dom": "*",
+        "ext-openssl": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Santa77\\PeppolDir\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "@php tests/smoke.php"
+    }
+}

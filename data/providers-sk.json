@@ -1,0 +1,618 @@
+{
+  "asOf": "2026-11-18",
+  "source": "https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Podnikatelia/Dan_z_pridanej_hodnoty/efaktura/2026/2026.11.18_zoznam_cert.pdf",
+  "providers": [
+    {
+      "id": "EFSK000001",
+      "name": "Editel S.A",
+      "country": "Poľsko",
+      "website": "https://www.editelgroup.com"
+    },
+    {
+      "id": "EFSK000002",
+      "name": "MRP-Company, spol. s r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.mrp.sk"
+    },
+    {
+      "id": "EFSK000003",
+      "name": "Ionite B.V",
+      "country": "Holandsko",
+      "website": "https://ionite.net"
+    },
+    {
+      "id": "EFSK000004",
+      "name": "MIBFORMA a.s.",
+      "country": "Slovenská republika",
+      "website": "https://www.mibforma.sk"
+    },
+    {
+      "id": "EFSK000005",
+      "name": "hekura cz s.r.o.",
+      "country": "Česká republika",
+      "website": "https://www.hekura.cz"
+    },
+    {
+      "id": "EFSK000006",
+      "name": "STORMWARE s.r.o.",
+      "country": "Česká republika",
+      "website": "https://www.stormware.cz"
+    },
+    {
+      "id": "EFSK000007",
+      "name": "ESO9 international a.s.",
+      "country": "Česká republika",
+      "website": "https://www.eso9.cz"
+    },
+    {
+      "id": "EFSK000008",
+      "name": "Flowis, s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://postarflowis.sk"
+    },
+    {
+      "id": "EFSK000009",
+      "name": "Doklado s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.doklado.com"
+    },
+    {
+      "id": "EFSK000010",
+      "name": "Asseco Solutions, a.s.",
+      "country": "Slovenská republika",
+      "website": "https://www.assecosolutions.sk"
+    },
+    {
+      "id": "EFSK000011",
+      "name": "SOFTIP, a. s.",
+      "country": "Slovenská republika",
+      "website": "https://www.softip.sk"
+    },
+    {
+      "id": "EFSK000012",
+      "name": "Kaja Solutions s. r. o.",
+      "country": "Slovenská republika",
+      "website": "https://www.epostak.sk"
+    },
+    {
+      "id": "EFSK000013",
+      "name": "Foaf s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.foaf.sk"
+    },
+    {
+      "id": "EFSK000014",
+      "name": "Lhosting, s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.datahosting.sk"
+    },
+    {
+      "id": "EFSK000015",
+      "name": "PricewaterhouseCoopers Magyarország Kft.",
+      "country": "Maďarsko",
+      "website": "https://www.pwc.com/hu/en.html"
+    },
+    {
+      "id": "EFSK000016",
+      "name": "EDICOM CAPITAL S.L.",
+      "country": "Španielsko",
+      "website": "https://www.edicomgroup.com"
+    },
+    {
+      "id": "EFSK000017",
+      "name": "GRiT, s.r.o.",
+      "country": "Česká republika",
+      "website": "https://www.grit.eu"
+    },
+    {
+      "id": "EFSK000018",
+      "name": "thinkio s. r. o.",
+      "country": "Slovenská republika",
+      "website": "https://fakturix.sk/"
+    },
+    {
+      "id": "EFSK000019",
+      "name": "Pagero AB",
+      "country": "Švédsko",
+      "website": "https://europe.thomsonreuters.com/se"
+    },
+    {
+      "id": "EFSK000020",
+      "name": "Ernst & Young, s. r. o.",
+      "country": "Slovenská republika",
+      "website": "https://www.ey.com/sk_sk"
+    },
+    {
+      "id": "EFSK000021",
+      "name": "EVERIFIN s. r. o.",
+      "country": "Slovenská republika",
+      "website": "https://everifin.com"
+    },
+    {
+      "id": "EFSK000022",
+      "name": "BILLIT",
+      "country": "Belgicko",
+      "website": "https://www.billit.eu/en-int/"
+    },
+    {
+      "id": "EFSK000023",
+      "name": "Qvalia AB",
+      "country": "Švédsko",
+      "website": "https://www.qvalia.com"
+    },
+    {
+      "id": "EFSK000024",
+      "name": "SLOVAKODATA, a.s.",
+      "country": "Slovenská republika",
+      "website": "https://www.slovakodata.sk"
+    },
+    {
+      "id": "EFSK000025",
+      "name": "ReSOFT s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.refis.sk"
+    },
+    {
+      "id": "EFSK000026",
+      "name": "All Soft Corp s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.allsoftcorp.com"
+    },
+    {
+      "id": "EFSK000027",
+      "name": "Archiles, s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.archiles.sk"
+    },
+    {
+      "id": "EFSK000028",
+      "name": "eFaktura s. r. o.",
+      "country": "Slovenská republika",
+      "website": "https://www.efaktura.sk"
+    },
+    {
+      "id": "EFSK000029",
+      "name": "Efakturuj, s. r. o.",
+      "country": "Slovenská republika",
+      "website": "https://www.efakturuj.sk"
+    },
+    {
+      "id": "EFSK000030",
+      "name": "AIMTEC a. s.",
+      "country": "Česká republika",
+      "website": "https://www.aimtecglobal.com"
+    },
+    {
+      "id": "EFSK000031",
+      "name": "Verteco digital services, s. r. o.",
+      "country": "Slovenská republika",
+      "website": "https://www.verteco.digital/sk"
+    },
+    {
+      "id": "EFSK000032",
+      "name": "Fitek s.r.o",
+      "country": "Slovenská republika",
+      "website": "https://www.fitek.sk"
+    },
+    {
+      "id": "EFSK000033",
+      "name": "CONSEIL RECUPERATION TVA",
+      "country": "Francúzsko",
+      "website": "https://vatit.com/"
+    },
+    {
+      "id": "EFSK000034",
+      "name": "eConnect International B.V.",
+      "country": "Holandsko",
+      "website": "https://www.everbinding.nl"
+    },
+    {
+      "id": "EFSK000035",
+      "name": "Deloitte CE Business Delivery Solutions s.r.o.",
+      "country": "Česká republika",
+      "website": "https://www.deloitte.com"
+    },
+    {
+      "id": "EFSK000036",
+      "name": "Comarch S.A.",
+      "country": "Poľsko",
+      "website": "https://www.comarch.com"
+    },
+    {
+      "id": "EFSK000037",
+      "name": "SNI, informacijske tehnologije, d.o.o.",
+      "country": "Slovinsko",
+      "website": "https://snitechnology.net"
+    },
+    {
+      "id": "EFSK000038",
+      "name": "Digital Technologies Srl Società Benefit",
+      "country": "Taliansko",
+      "website": "https://digtechs.com/"
+    },
+    {
+      "id": "EFSK000039",
+      "name": "Fakturovo, s. r. o.",
+      "country": "Slovenská republika",
+      "website": "https://www.fakturovo.sk/"
+    },
+    {
+      "id": "EFSK000040",
+      "name": "SAP SE",
+      "country": "Nemecko",
+      "website": "https://www.sap.com"
+    },
+    {
+      "id": "EFSK000041",
+      "name": "Markant Services International GmbH",
+      "country": "Nemecko",
+      "website": "https://www.markant.com/en/"
+    },
+    {
+      "id": "EFSK000042",
+      "name": "Dativery s.r.o.",
+      "country": "Česká republika",
+      "website": "https://www.dativery.com"
+    },
+    {
+      "id": "EFSK000043",
+      "name": "cbs Corporate Business Solutions Unternehmensberatung GmbH",
+      "country": "Nemecko",
+      "website": "https://www.cbs-consulting.com"
+    },
+    {
+      "id": "EFSK000044",
+      "name": "eFakturacia.com s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.efakturacia.com"
+    },
+    {
+      "id": "EFSK000045",
+      "name": "EXALOGIC, s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://exalogic.sk/"
+    },
+    {
+      "id": "EFSK000046",
+      "name": "Vcom, spol. s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.vcom.sk"
+    },
+    {
+      "id": "EFSK000047",
+      "name": "ecosio InterCom GmbH",
+      "country": "Nemecko",
+      "website": "https://www.ecosio.com"
+    },
+    {
+      "id": "EFSK000048",
+      "name": "Odoo SA",
+      "country": "Belgicko",
+      "website": "https://www.odoo.com"
+    },
+    {
+      "id": "EFSK000049",
+      "name": "Arratech AB",
+      "country": "Švédsko",
+      "website": "https://www.arratech.com"
+    },
+    {
+      "id": "EFSK000050",
+      "name": "MAROSA VAT SL",
+      "country": "Španielsko",
+      "website": "https://marosavat.com/"
+    },
+    {
+      "id": "EFSK000051",
+      "name": "Amazon Web Services EMEA SARL",
+      "country": "Luxembursko",
+      "website": "https://www.aws.eu/"
+    },
+    {
+      "id": "EFSK000052",
+      "name": "Melasoft GmbH",
+      "country": "Nemecko",
+      "website": "https://www.melasoft.com"
+    },
+    {
+      "id": "EFSK000053",
+      "name": "Seyfor Slovensko, a.s.",
+      "country": "Slovenská republika",
+      "website": "https://www.seyfor.sk"
+    },
+    {
+      "id": "EFSK000054",
+      "name": "E-Works s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.postar-cloud.sk"
+    },
+    {
+      "id": "EFSK000055",
+      "name": "Routty NV",
+      "country": "Belgicko",
+      "website": "https://www.routty.io"
+    },
+    {
+      "id": "EFSK000056",
+      "name": "RTC Technology Limited",
+      "country": "Írsko",
+      "website": "https://rtcsuite.com/"
+    },
+    {
+      "id": "EFSK000057",
+      "name": "Eaglessoft BV",
+      "country": "Belgicko",
+      "website": "https://www.eaglessoft.com"
+    },
+    {
+      "id": "EFSK000058",
+      "name": "mySupply ApS",
+      "country": "Dánsko",
+      "website": "https://www.mysupply.dk"
+    },
+    {
+      "id": "EFSK000059",
+      "name": "All for One Poland sp. z o.o.",
+      "country": "Poľsko",
+      "website": "https://www.all-for-one.pl/pl/"
+    },
+    {
+      "id": "EFSK000060",
+      "name": "Codebase, s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.digitalnapostarka.sk"
+    },
+    {
+      "id": "EFSK000061",
+      "name": "INPOSIA Solutions GmbH",
+      "country": "Nemecko",
+      "website": "https://www.avalara.com"
+    },
+    {
+      "id": "EFSK000062",
+      "name": "TP SOFT, s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.tpsoft.sk"
+    },
+    {
+      "id": "EFSK000063",
+      "name": "Unimaze ehf., organizačná zložka",
+      "country": "Slovenská republika",
+      "website": "https://www.unimaze.com"
+    },
+    {
+      "id": "EFSK000064",
+      "name": "Testament, s. r. o.",
+      "country": "Slovenská republika",
+      "website": "https://orderos.sk/"
+    },
+    {
+      "id": "EFSK000065",
+      "name": "Numiron s. r. o.",
+      "country": "Slovenská republika",
+      "website": "https://www.numiron.sk"
+    },
+    {
+      "id": "EFSK000066",
+      "name": "compacer GmbH",
+      "country": "Nemecko",
+      "website": "https://www.compacer.com"
+    },
+    {
+      "id": "EFSK000067",
+      "name": "Montova BV",
+      "country": "Belgicko",
+      "website": "https://www.montova.com"
+    },
+    {
+      "id": "EFSK000068",
+      "name": "KPMG Advisory SRL",
+      "country": "Rumunsko",
+      "website": "https://www.kpmg.ro"
+    },
+    {
+      "id": "EFSK000069",
+      "name": "Infinite Sp. z.o.o.",
+      "country": "Poľsko",
+      "website": "https://infinite.pl/"
+    },
+    {
+      "id": "EFSK000070",
+      "name": "NTT DATA Business Solutions AG",
+      "country": "Nemecko",
+      "website": "https://www.nttdata-solutions.com"
+    },
+    {
+      "id": "EFSK000071",
+      "name": "Porsche Informatik Gesellschaft m.b.H.",
+      "country": "Rakúsko",
+      "website": "https://www.porscheinformatik.com/"
+    },
+    {
+      "id": "EFSK000072",
+      "name": "OSTV s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://ipostar.app/"
+    },
+    {
+      "id": "EFSK000073",
+      "name": "NASIT, s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.nasit.sk/"
+    },
+    {
+      "id": "EFSK000074",
+      "name": "SystemLink s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://fakturobot.sk"
+    },
+    {
+      "id": "EFSK000075",
+      "name": "Tickstar AB",
+      "country": "Švédsko",
+      "website": "https://www.tickstar.com/"
+    },
+    {
+      "id": "EFSK000076",
+      "name": "Basware Oy",
+      "country": "Fínsko",
+      "website": "https://www.basware.com/en/"
+    },
+    {
+      "id": "EFSK000077",
+      "name": "TRANSPAREX, a.s.",
+      "country": "Slovenská republika",
+      "website": "https://www.billex.sk/"
+    },
+    {
+      "id": "EFSK000078",
+      "name": "Carlavia Technologies s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://carlavia.com/"
+    },
+    {
+      "id": "EFSK000079",
+      "name": "Retarus GmbH",
+      "country": "Nemecko",
+      "website": "https://www.retarus.com/"
+    },
+    {
+      "id": "EFSK000080",
+      "name": "upiqu s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.upiqu.com"
+    },
+    {
+      "id": "EFSK000081",
+      "name": "CEGEDIM",
+      "country": "Francúzsko",
+      "website": "https://www.cegedim.com"
+    },
+    {
+      "id": "EFSK000082",
+      "name": "Fynamics Techno Solutions B.V.",
+      "country": "Holandsko",
+      "website": "https://www.fynamics.tech/"
+    },
+    {
+      "id": "EFSK000083",
+      "name": "GENERIX GROUP",
+      "country": "Francúzsko",
+      "website": "https://www.generixgroup.com"
+    },
+    {
+      "id": "EFSK000084",
+      "name": "SEEBURGER AG",
+      "country": "Nemecko",
+      "website": "https://www.seeburger.de"
+    },
+    {
+      "id": "EFSK000085",
+      "name": "Cacciatore SR s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.cacciatore.sk/"
+    },
+    {
+      "id": "EFSK000086",
+      "name": "Descartes System (Belgium) NV",
+      "country": "Belgicko",
+      "website": "https://www.descartes.com"
+    },
+    {
+      "id": "EFSK000087",
+      "name": "Advintek OÜ",
+      "country": "Estónsko",
+      "website": "https://advintek.eu"
+    },
+    {
+      "id": "EFSK000088",
+      "name": "Open Text Coöperatief U.A",
+      "country": "Holandsko",
+      "website": "https://www.opentext.com/"
+    },
+    {
+      "id": "EFSK000089",
+      "name": "AMCEF s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.modulario.com"
+    },
+    {
+      "id": "EFSK000090",
+      "name": "Redque s.r.o.",
+      "country": "Česká republika",
+      "website": "https://www.redque.cz"
+    },
+    {
+      "id": "EFSK000091",
+      "name": "Webware Internet Solutions GmbH",
+      "country": "Nemecko",
+      "website": "https://www.webware24.de"
+    },
+    {
+      "id": "EFSK000092",
+      "name": "Planmee s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://www.planmee.com/sk"
+    },
+    {
+      "id": "EFSK000093",
+      "name": "Tieto Finland Oy",
+      "country": "Fínsko",
+      "website": "https://www.tieto.com/fi/"
+    },
+    {
+      "id": "EFSK000094",
+      "name": "A-Cube S.r.l.",
+      "country": "Taliansko",
+      "website": "https://acubeapi.com"
+    },
+    {
+      "id": "EFSK000095",
+      "name": "EDISS NETWORK s.r.o.",
+      "country": "Česká republika",
+      "website": "https://www.ediss.cz/"
+    },
+    {
+      "id": "EFSK000096",
+      "name": "GEP Finland Oy",
+      "country": "Fínsko",
+      "website": "https://www.gep.com/software/e-invoicing"
+    },
+    {
+      "id": "EFSK000097",
+      "name": "Deutsche Telekom MMS GmbH",
+      "country": "Nemecko",
+      "website": "https://www.telekom-mms.com"
+    },
+    {
+      "id": "EFSK000098",
+      "name": "LevelOne s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://levelone.sk/"
+    },
+    {
+      "id": "EFSK000099",
+      "name": "APRO Software Solutions B.V.",
+      "country": "Holandsko",
+      "website": "https://www.apro.nl"
+    },
+    {
+      "id": "EFSK000100",
+      "name": "INTERNATIONAL COMMUNICATIONS DATA NETWORKS I C D International",
+      "country": "Francúzsko",
+      "website": "https://www.icdint.fr"
+    },
+    {
+      "id": "EFSK000101",
+      "name": "PROSIMSI s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://prosimsi.sk/"
+    },
+    {
+      "id": "EFSK000102",
+      "name": "Invopop SL",
+      "country": "Španielsko",
+      "website": "https://www.invopop.com"
+    }
+  ]
+}
