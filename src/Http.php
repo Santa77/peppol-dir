@@ -24,7 +24,31 @@ final class Http
         return $host;
     }
 
+    /** Predvolený transport: [HTTP status, telo, hlavička Location alebo null]. V lookupMany() neblokuje. */
     public static function get(string $url): array
+    {
+        if (Async::isActive() && \Fiber::getCurrent() !== null) {
+            return Async::fetch($url);
+        }
+
+        [$curl, $state] = self::prepare($url);
+        try {
+            if (curl_exec($curl) === false) {
+                throw new TransientException('HTTPS request failed: ' . curl_error($curl));
+            }
+            return self::result($curl, $state);
+        } finally {
+            unset($curl);
+        }
+    }
+
+    /**
+     * Pripraví cURL handle s kompletnou sieťovou ochranou (len HTTPS 443, len verejné IPv4 pripnuté
+     * cez CURLOPT_RESOLVE, bez proxy a bez automatických presmerovaní, limity času a veľkosti).
+     *
+     * @return array{0: \CurlHandle, 1: \stdClass}
+     */
+    public static function prepare(string $url): array
     {
         $host = self::host($url);
         $addresses = array_filter(gethostbynamel($host . '.') ?: [], static fn (string $ip): bool =>
@@ -34,8 +58,9 @@ final class Http
             throw new RuntimeException('Lookup host has no public IPv4 address.');
         }
 
-        $body = '';
-        $location = null;
+        $state = new \stdClass();
+        $state->body = '';
+        $state->location = null;
         $curl = curl_init($url);
         curl_setopt_array($curl, [
             CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
@@ -46,35 +71,34 @@ final class Http
             CURLOPT_TIMEOUT_MS => 5000,
             CURLOPT_SSL_VERIFYPEER => true,
             CURLOPT_SSL_VERIFYHOST => 2,
-            CURLOPT_USERAGENT => 'santa77-peppol-dir/0.1',
+            CURLOPT_USERAGENT => 'santa77-peppol-dir/0.3',
             CURLOPT_HTTPHEADER => [
                 'Accept: ' . (in_array($host, ['cloudflare-dns.com', 'dns.google'], true)
                     ? 'application/dns-json'
                     : 'application/json, application/xml, text/xml'),
             ],
-            CURLOPT_HEADERFUNCTION => static function ($curl, string $line) use (&$location): int {
+            CURLOPT_HEADERFUNCTION => static function ($curl, string $line) use ($state): int {
                 if (str_starts_with($line, 'HTTP/')) {
-                    $location = null;
+                    $state->location = null;
                 } elseif (stripos($line, 'Location:') === 0) {
-                    $location = trim(substr($line, 9));
+                    $state->location = trim(substr($line, 9));
                 }
                 return strlen($line);
             },
-            CURLOPT_WRITEFUNCTION => static function ($curl, string $chunk) use (&$body): int {
-                if (strlen($body) + strlen($chunk) > 2_097_152) {
+            CURLOPT_WRITEFUNCTION => static function ($curl, string $chunk) use ($state): int {
+                if (strlen($state->body) + strlen($chunk) > 2_097_152) {
                     return 0;
                 }
-                $body .= $chunk;
+                $state->body .= $chunk;
                 return strlen($chunk);
             },
         ]);
-        try {
-            if (curl_exec($curl) === false) {
-                throw new RuntimeException('HTTPS request failed: ' . curl_error($curl));
-            }
-            return [(int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE), $body, $location];
-        } finally {
-            unset($curl);
-        }
+        return [$curl, $state];
+    }
+
+    /** @return array{0: int, 1: string, 2: ?string} */
+    public static function result(\CurlHandle $curl, \stdClass $state): array
+    {
+        return [(int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE), $state->body, $state->location];
     }
 }

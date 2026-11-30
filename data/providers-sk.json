@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-11-18",
-  "source": "https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Podnikatelia/Dan_z_pridanej_hodnoty/efaktura/2026/2026.11.18_zoznam_cert.pdf",
+  "asOf": "2026-11-25",
+  "source": "https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Podnikatelia/Dan_z_pridanej_hodnoty/efaktura/2026/2026.11.25_zoznam_cert.pdf",
   "providers": [
     {
       "id": "EFSK000001",
@@ -346,9 +346,9 @@
     },
     {
       "id": "EFSK000058",
-      "name": "mySupply ApS",
+      "name": "Inexchange ApS",
       "country": "Dánsko",
-      "website": "https://www.mysupply.dk"
+      "website": "https://inexchange.com/"
     },
     {
       "id": "EFSK000059",
@@ -613,6 +613,18 @@
       "name": "Invopop SL",
       "country": "Španielsko",
       "website": "https://www.invopop.com"
+    },
+    {
+      "id": "EFSK000103",
+      "name": "ecell s.r.o.",
+      "country": "Slovenská republika",
+      "website": "https://dorucenka.sk/"
+    },
+    {
+      "id": "EFSK000104",
+      "name": "RH IT Solution, s.r.o.",
+      "country": "Česká republika",
+      "website": "https://rh-it-solution.cz/"
     }
   ]
 }

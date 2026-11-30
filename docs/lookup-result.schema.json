@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Santa77/peppol-dir/blob/main/docs/lookup-result.schema.json",
+  "title": "Výsledok PeppolDir::lookup()",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["peppolId", "checkedAt", "registration", "smpUrl", "smpStatus", "acceptsInvoice", "documents", "accessPoints", "endpointDocument", "directory", "issues", "fromCache"],
+  "properties": {
+    "peppolId": { "type": "string", "pattern": "^0245:[0-9]{10}$", "description": "Peppol ID v schéme 0245" },
+    "checkedAt": { "type": "string", "format": "date-time", "description": "Čas začiatku overenia v UTC. Pri výsledku z cache čas pôvodného overenia." },
+    "registration": { "enum": ["registered", "not_registered", "unknown"] },
+    "smpUrl": { "type": ["string", "null"], "pattern": "^https://", "description": "SMP z SML, null bez záznamu" },
+    "smpStatus": { "enum": ["available", "not_found", "unavailable", "not_checked"] },
+    "acceptsInvoice": { "type": ["boolean", "null"], "description": "null, kým sa Service Group nenačíta" },
+    "documents": { "type": "array", "items": { "$ref": "#/$defs/document" } },
+    "accessPoints": { "type": "array", "items": { "$ref": "#/$defs/accessPoint" }, "description": "AS4 endpointy pre endpointDocument" },
+    "endpointDocument": { "type": ["string", "null"], "description": "Doklad, ktorému zodpovedá accessPoints" },
+    "directory": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["peppolId", "entities"],
+          "properties": {
+            "peppolId": { "type": "string" },
+            "entities": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "registeredInDirectoryOn"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "registeredInDirectoryOn": { "type": ["string", "null"] }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "issues": {
+      "type": "array",
+      "items": { "enum": ["sml_unconfirmed", "smp_group_unavailable", "smp_endpoint_unavailable", "no_active_as4_endpoint", "directory_unavailable"] }
+    },
+    "fromCache": { "type": "boolean" }
+  },
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "type": "string", "description": "Úplný identifikátor typu dokladu" },
+        "label": { "type": "string", "description": "Čitateľný názov, napr. Faktúra – Peppol BIS Billing 3.0 (EN 16931)" },
+        "accessPoints": { "type": "array", "items": { "$ref": "#/$defs/accessPoint" }, "description": "Len s allEndpoints: true" }
+      }
+    },
+    "accessPoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "host", "processId", "transportProfile", "provider", "description", "certificateCommonName"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://" },
+        "host": { "type": "string" },
+        "processId": { "type": "string" },
+        "transportProfile": { "const": "peppol-transport-as4-v2_0" },
+        "provider": { "type": ["string", "null"], "description": "Organizácia (O) z certifikátu endpointu" },
+        "description": { "type": ["string", "null"] },
+        "certificateCommonName": { "type": ["string", "null"], "description": "CN z certifikátu endpointu" }
+      }
+    }
+  }
+}

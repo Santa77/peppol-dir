@@ -8,6 +8,7 @@ use DOMDocument;
 use DOMXPath;
 use InvalidArgumentException;
 use RuntimeException;
+use Santa77\PeppolDir\Cache\CacheInterface;
 
 final class PeppolDir
 {
@@ -19,25 +20,139 @@ final class PeppolDir
     public const CREDIT_NOTE = 'busdox-docid-qns::urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2::CreditNote##' . self::BILLING . '::2.1';
 
     private readonly \Closure $get;
+    private readonly RateLimiter $directoryLimiter;
 
     /**
-     * Optional HTTP transport for testing. Takes an absolute HTTPS URL, returns
-     * [HTTP status, body, Location header or null], and throws on I/O errors.
-     * Custom transports must enforce their own network and redirect policy.
+     * @param callable|null $get Optional HTTP transport for testing. Takes an absolute HTTPS URL, returns
+     *                           [HTTP status, body, Location header or null], and throws on I/O errors
+     *                           (throw TransientException to allow a retry). Custom transports must enforce
+     *                           their own network and redirect policy.
+     * @param CacheInterface|null $cache opt-in cache of lookup() and searchByName() results
+     * @param int $cacheTtl seconds a successful result stays cached (not-registered results at most 60 s,
+     *                      results with issues or without confirmation are never cached)
+     * @param int $retries retries of transient failures (I/O errors, HTTP 429, 502, 503, 504)
+     * @param int $retryDelayMs first retry delay; doubles with each attempt
+     * @param float $directoryRateLimit maximum Peppol Directory requests per second (0 = unlimited)
      */
-    public function __construct(?callable $get = null)
-    {
+    public function __construct(
+        ?callable $get = null,
+        private readonly ?CacheInterface $cache = null,
+        private readonly int $cacheTtl = 300,
+        private readonly int $retries = 2,
+        private readonly int $retryDelayMs = 200,
+        float $directoryRateLimit = 2.0,
+    ) {
         $this->get = $get === null ? Http::get(...) : \Closure::fromCallable($get);
+        $this->directoryLimiter = new RateLimiter($directoryRateLimit);
     }
 
-    public function lookup(string $taxId, bool $includeDirectory = true, ?string $endpointDocument = null, bool $allEndpoints = false): array
+    /** Same as lookup(), but returns a typed LookupResult. */
+    public function check(string $taxId, bool $includeDirectory = true, ?string $endpointDocument = null, bool $allEndpoints = false, bool $validateChecksum = true): LookupResult
     {
-        $taxId = trim($taxId);
-        if (!preg_match('/\A(?:SK|0245:)?([0-9]{10})\z/i', $taxId, $match)) {
-            throw new InvalidArgumentException('Expected a Slovak DIČ, SK-prefixed IČ DPH or 0245 identifier.');
+        return LookupResult::from($this->lookup($taxId, $includeDirectory, $endpointDocument, $allEndpoints, $validateChecksum));
+    }
+
+    /**
+     * @param bool $validateChecksum reject DIČ that fail the offline mod-11 check before any network request
+     * @throws InvalidArgumentException on unsupported input or a failed checksum
+     */
+    public function lookup(string $taxId, bool $includeDirectory = true, ?string $endpointDocument = null, bool $allEndpoints = false, bool $validateChecksum = true): array
+    {
+        $id = TaxId::normalize($taxId, $validateChecksum);
+
+        $cacheKey = null;
+        if ($this->cache !== null) {
+            $cacheKey = 'peppoldir:lookup:' . sha1(json_encode([$id, $includeDirectory, $endpointDocument, $allEndpoints]));
+            $hit = $this->cache->get($cacheKey);
+            if (is_array($hit)) {
+                $hit['fromCache'] = true;
+                return $hit;
+            }
         }
 
-        $id = '0245:' . $match[1];
+        $result = $this->lookupLive($id, $includeDirectory, $endpointDocument, $allEndpoints);
+
+        if ($cacheKey !== null) {
+            $ttl = match (true) {
+                $result['registration'] === 'registered' && $result['smpStatus'] === 'available' && $result['issues'] === [] => $this->cacheTtl,
+                $result['registration'] === 'not_registered' && $result['issues'] === [] => min($this->cacheTtl, 60),
+                default => 0,
+            };
+            if ($ttl > 0) {
+                $this->cache->set($cacheKey, $result, $ttl);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * Checks many identifiers concurrently (Fibers and curl_multi). A failure of one item never affects the others.
+     * Invalid inputs are reported per item without any network request.
+     *
+     * @param iterable<string> $taxIds
+     * @param int $concurrency number of lookups in flight at once
+     * @return list<array{input: string, result: ?array, error: ?string}> in input order, duplicates and empty lines removed
+     */
+    public function lookupMany(iterable $taxIds, int $concurrency = 8, bool $includeDirectory = true, bool $allEndpoints = false, bool $validateChecksum = true): array
+    {
+        $tasks = [];
+        foreach ($taxIds as $input) {
+            $input = trim((string) $input);
+            if ($input !== '' && !isset($tasks[$input])) {
+                $tasks[$input] = fn (): array => $this->lookup($input, $includeDirectory, null, $allEndpoints, $validateChecksum);
+            }
+        }
+
+        $out = [];
+        foreach (Async::run($tasks, $concurrency) as $input => $outcome) {
+            $out[] = [
+                'input' => (string) $input,
+                'result' => $outcome['ok'] ?? null,
+                'error' => isset($outcome['error']) ? $outcome['error']->getMessage() : null,
+            ];
+        }
+        return $out;
+    }
+
+    /**
+     * Quick probe of the services the library depends on. A failing Directory only affects name search
+     * and Directory enrichment, a lookup by DIČ still works.
+     *
+     * @return array{checkedAt: string, ok: bool, services: array<string, array{ok: bool, ms: int, error: ?string}>}
+     */
+    public function health(): array
+    {
+        $probes = [
+            'dnsCloudflare' => 'https://cloudflare-dns.com/dns-query?name=participant.sml.prod.tech.peppol.org&type=SOA',
+            'dnsGoogle' => 'https://dns.google/resolve?name=participant.sml.prod.tech.peppol.org&type=SOA',
+            'directory' => self::DIRECTORY . '?' . http_build_query(['participant' => self::SCHEME . '::0245:2022081721'], '', '&', PHP_QUERY_RFC3986),
+        ];
+        $services = [];
+        foreach ($probes as $name => $url) {
+            $started = microtime(true);
+            $error = null;
+            try {
+                [$status, $body] = ($this->get)($url);
+                if ($status !== 200) {
+                    $error = "HTTP $status";
+                } elseif ($name !== 'directory' && !is_array(json_decode($body, true))) {
+                    $error = 'Invalid JSON';
+                }
+            } catch (\Throwable $e) {
+                $error = $e->getMessage();
+            }
+            $services[$name] = ['ok' => $error === null, 'ms' => (int) round((microtime(true) - $started) * 1000), 'error' => $error];
+        }
+
+        return [
+            'checkedAt' => gmdate(DATE_ATOM),
+            'ok' => ($services['dnsCloudflare']['ok'] || $services['dnsGoogle']['ok']),
+            'services' => $services,
+        ];
+    }
+
+    private function lookupLive(string $id, bool $includeDirectory, ?string $endpointDocument, bool $allEndpoints): array
+    {
         $checkedAt = gmdate(DATE_ATOM);
         [$smpUrl, $status] = $this->discover($id);
         $result = [
@@ -52,6 +167,7 @@ final class PeppolDir
             'endpointDocument' => null,
             'directory' => null,
             'issues' => [],
+            'fromCache' => false,
         ];
 
         if ($smpUrl === null) {
@@ -112,6 +228,8 @@ final class PeppolDir
     /**
      * Returns the first Directory result page, keyed by short 0245 participant ID.
      * Call lookup() on the selected candidate to check live receipt capability.
+     *
+     * @throws DirectoryUnavailableException when the Directory does not answer
      */
     public function searchByName(string $name): array
     {
@@ -120,7 +238,15 @@ final class PeppolDir
             throw new InvalidArgumentException('Expected a company name with at least three letters or digits.');
         }
 
-        return $this->directory(['q' => $name, 'country' => 'SK']);
+        $cacheKey = $this->cache === null ? null : 'peppoldir:name:' . sha1(mb_strtolower($name));
+        if ($cacheKey !== null && ($hit = $this->cache->get($cacheKey)) !== null) {
+            return $hit;
+        }
+        $candidates = $this->directory(['q' => $name, 'country' => 'SK']);
+        if ($cacheKey !== null && $candidates !== []) {
+            $this->cache->set($cacheKey, $candidates, $this->cacheTtl);
+        }
+        return $candidates;
     }
 
     /** Verify a tax identifier or a bounded set of Directory name matches. */
@@ -136,7 +262,7 @@ final class PeppolDir
         $candidates = $this->searchByName($query);
         $results = [];
         foreach (array_slice($candidates, 0, $limit) as $candidate) {
-            $result = $this->lookup($candidate['peppolId'], includeDirectory: false);
+            $result = $this->lookup($candidate['peppolId'], includeDirectory: false, validateChecksum: false);
             $result['directory'] = $candidate;
             $results[] = $result;
         }
@@ -236,7 +362,7 @@ final class PeppolDir
     {
         for ($hop = 0; $hop <= 3; ++$hop) {
             Http::host($url, false);
-            [$status, $body, $location] = ($this->get)($url);
+            [$status, $body, $location] = $this->request($url);
             if (in_array($status, [301, 302, 303, 307, 308], true) && is_string($location)) {
                 if (str_starts_with($location, '/') && !str_starts_with($location, '//')) {
                     $url = 'https://' . Http::host($url, false) . $location;
@@ -362,9 +488,16 @@ final class PeppolDir
 
     private function directory(array $query): array
     {
-        $data = $this->json(self::DIRECTORY . '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986), true);
-        if (!isset($data['matches']) || !is_array($data['matches'])) {
-            throw new RuntimeException('Unexpected Peppol Directory response.');
+        try {
+            $this->directoryLimiter->wait();
+            $data = $this->json(self::DIRECTORY . '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986), true);
+            if (!isset($data['matches']) || !is_array($data['matches'])) {
+                throw new RuntimeException('Unexpected Peppol Directory response.');
+            }
+        } catch (DirectoryUnavailableException $e) {
+            throw $e;
+        } catch (RuntimeException $e) {
+            throw new DirectoryUnavailableException('Peppol Directory is unavailable: ' . $e->getMessage(), 0, $e);
         }
         $out = [];
         foreach ($data['matches'] as $match) {
@@ -393,9 +526,30 @@ final class PeppolDir
         return $out;
     }
 
+    /** One transport call with a bounded retry of transient failures and exponential backoff. */
+    private function request(string $url): array
+    {
+        for ($attempt = 0;; ++$attempt) {
+            try {
+                $response = ($this->get)($url);
+            } catch (TransientException $e) {
+                if ($attempt >= $this->retries) {
+                    throw $e;
+                }
+                Async::sleep($this->retryDelayMs * (2 ** $attempt) / 1000);
+                continue;
+            }
+            if ($attempt < $this->retries && in_array($response[0], [429, 502, 503, 504], true)) {
+                Async::sleep($this->retryDelayMs * (2 ** $attempt) / 1000);
+                continue;
+            }
+            return $response;
+        }
+    }
+
     private function json(string $url, bool $allowEmpty = false): array
     {
-        [$status, $body] = ($this->get)($url);
+        [$status, $body] = $this->request($url);
         if ($status !== 200) {
             throw new RuntimeException("Lookup service returned HTTP $status.");
         }

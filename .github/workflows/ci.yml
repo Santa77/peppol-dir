@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Týždenný živý beh: odhalí zmenu formátu odpovedí Peppol služieb a nový zoznam poštárov.
+    - cron: '17 5 * * 1'
+
+# Najmenšie možné práva pre GITHUB_TOKEN. Workflow nepoužíva žiadne secrets.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Akcie sú pripnuté na commit SHA (verzia je v komentári). Aktualizuje ich Dependabot (.github/dependabot.yml).
+jobs:
+  offline:
+    name: Offline testy (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, dom, openssl
+          tools: composer
+      - run: composer validate --strict
+      - run: composer test
+
+  online:
+    name: Online testy (živé Peppol služby)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          extensions: curl, dom, openssl
+          tools: composer
+      - run: composer test:online
+      - run: composer test:examples
+
+  providers:
+    name: Aktuálnosť zoznamu poštárov
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: pip install pdfplumber
+      - run: python3 tools/update-providers.py --discover --check

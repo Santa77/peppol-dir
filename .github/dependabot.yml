@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # Udržiava SHA pripnuté akcie v .github/workflows aktuálne.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+  # Knižnica nemá runtime závislosti. Composer sleduje len prípadné budúce dev závislosti.
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly

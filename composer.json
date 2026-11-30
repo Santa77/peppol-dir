@@ -2,6 +2,21 @@
     "name": "santa77/peppol-dir",
     "description": "Live Peppol recipient lookup for Slovak DIČ and company names",
     "type": "library",
+    "keywords": [
+        "peppol",
+        "e-invoicing",
+        "einvoice",
+        "efaktura",
+        "slovakia",
+        "sml",
+        "smp",
+        "as4",
+        "bis-billing",
+        "en16931",
+        "ubl",
+        "vat"
+    ],
+    "homepage": "https://github.com/Santa77/peppol-dir",
     "license": "MIT",
     "require": {
         "php": "^8.2",
@@ -15,7 +30,38 @@
         }
     },
     "scripts": {
-        "test": "@php tests/smoke.php",
-        "test:online": "@php tests/online.php"
+        "test": [
+            "@php tests/smoke.php",
+            "@php tests/contract.php"
+        ],
+        "test:online": "@php tests/online.php",
+        "test:examples": "@php tests/examples.php",
+        "test:all": [
+            "@test",
+            "@test:online",
+            "@test:examples"
+        ],
+        "test:online:dic": "@php bin/peppol-dir dic",
+        "test:online:icdph": "@php bin/peppol-dir icdph",
+        "test:online:id": "@php bin/peppol-dir id",
+        "test:online:name": "@php bin/peppol-dir name",
+        "record-fixtures": "@php tests/record-fixtures.php",
+        "update-providers": "python3 tools/update-providers.py"
+    },
+    "bin": [
+        "bin/peppol-dir"
+    ],
+    "support": {
+        "issues": "https://github.com/Santa77/peppol-dir/issues",
+        "source": "https://github.com/Santa77/peppol-dir"
+    },
+    "scripts-descriptions": {
+        "test": "Offline validačné testy (smoke + zaznamenané reálne odpovede)",
+        "test:online": "Primárny test: živé dopyty na Peppol služby",
+        "test:examples": "Spustí všetky príklady z examples/ naživo",
+        "test:all": "Offline + online + príklady",
+        "test:online:dic": "Živá kontrola podľa DIČ: composer test:online:dic -- 2022081721",
+        "record-fixtures": "Obnoví tests/fixtures/recorded.json zo živých odpovedí",
+        "update-providers": "Porovná data/providers-sk.json s PDF Finančnej správy"
     }
 }

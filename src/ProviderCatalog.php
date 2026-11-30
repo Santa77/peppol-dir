@@ -7,9 +7,16 @@ namespace Santa77\PeppolDir;
 /** @internal */
 final class ProviderCatalog
 {
+    /** Po koľkých dňoch od `asOf` sa zoznam Finančnej správy považuje za zastaraný. */
+    public const STALE_AFTER_DAYS = 90;
+
     public static function read(iterable $observations): array
     {
         $catalog = json_decode(file_get_contents(__DIR__ . '/../data/providers-sk.json'), true, flags: JSON_THROW_ON_ERROR);
+        $asOf = \DateTimeImmutable::createFromFormat('!Y-m-d', $catalog['asOf'], new \DateTimeZone('UTC'));
+        $age = $asOf === false ? null : max(0, (int) $asOf->diff(new \DateTimeImmutable('now', new \DateTimeZone('UTC')))->days);
+        $catalog['ageDays'] = $age;
+        $catalog['stale'] = $age === null || $age > self::STALE_AFTER_DAYS;
         $providers = [];
         $byOrganization = [];
         foreach ($catalog['providers'] as $provider) {
