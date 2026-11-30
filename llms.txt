@@ -1,0 +1,22 @@
+# PeppolDir
+
+> PHP 8.2+ knižnica (bez závislostí, bez API kľúča), ktorá živo overuje, či slovenský subjekt (DIČ, IČ DPH alebo Peppol ID v schéme 0245) prijíma e-faktúry v produkčnej sieti Peppol, a vráti AS4 endpoint jeho poskytovateľa. Postupuje ako Access Point: SML (DNS-over-HTTPS), SMP, voliteľne Peppol Directory. Výsledok je informatívny, nie záruka doručenia.
+
+Inštalácia: `composer require santa77/peppol-dir`. Príkazový riadok: `bin/peppol-dir dic 2022081721`.
+
+## Dokumentácia
+
+- [README (sk)](https://github.com/Santa77/peppol-dir/blob/main/README.md): použitie, funkcie, príklady
+- [README (en)](https://github.com/Santa77/peppol-dir/blob/main/README.en.md): English overview
+- [Popis výsledku](https://github.com/Santa77/peppol-dir/blob/main/docs/vysledok.md): všetky polia a stavy
+- [JSON Schema výsledku](https://github.com/Santa77/peppol-dir/blob/main/docs/lookup-result.schema.json)
+- [Architektúra](https://github.com/Santa77/peppol-dir/blob/main/docs/architektura.md): diagramy toku dát
+- [FAQ](https://github.com/Santa77/peppol-dir/blob/main/docs/faq.md)
+- [Integrácie](https://github.com/Santa77/peppol-dir/blob/main/docs/integracie.md): Symfony, Laravel, fronty
+
+## Ďalšie
+
+- [Zoznam poštárov SR](https://github.com/Santa77/peppol-dir/blob/main/data/providers-sk.json): certifikovaní poskytovatelia Finančnej správy
+- [Príklady](https://github.com/Santa77/peppol-dir/tree/main/examples)
+- [Zmeny](https://github.com/Santa77/peppol-dir/blob/main/CHANGELOG.md)
+- [Bezpečnosť](https://github.com/Santa77/peppol-dir/blob/main/SECURITY.md)

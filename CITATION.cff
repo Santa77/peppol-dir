@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Ak knižnicu používaš vo výskume alebo v publikácii, cituj ju takto."
+title: "PeppolDir"
+abstract: "PHP knižnica na živú kontrolu, či slovenský subjekt (DIČ, IČ DPH, Peppol ID) prijíma e-faktúry v produkčnej sieti Peppol."
+type: software
+version: 0.3.1
+date-released: "2026-11-30"
+license: MIT
+repository-code: "https://github.com/Santa77/peppol-dir"
+url: "https://packagist.org/packages/santa77/peppol-dir"
+authors:
+  - given-names: "Slavoj SANTA"
+    family-names: "Hruska"
+    alias: "santa77"
+keywords:
+  - peppol
+  - e-invoicing
+  - slovakia
+  - php

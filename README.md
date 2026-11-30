@@ -718,4 +718,4 @@ Prispievanie: [CONTRIBUTING.md](CONTRIBUTING.md), bezpečnosť: [SECURITY.md](SE
 
 ## Licencia
 
-[MIT](LICENSE), © 2026 Slavoj Hruska (santa77).
+[MIT](LICENSE), © 2026 Slavoj SANTA Hruska (santa77).

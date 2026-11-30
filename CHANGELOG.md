@@ -4,6 +4,20 @@ Formát vychádza z [Keep a Changelog](https://keepachangelog.com/sk/1.1.0/), ve
 
 ## [Nevydané]
 
+## [0.3.1] - 2026-11-30
+
+Bez zmeny kódu knižnice, len metadáta a dokumentácia projektu.
+
+### Pridané
+
+- `CITATION.cff` (GitHub zobrazí „Cite this repository“).
+- `llms.txt` so stručným popisom a odkazmi na dokumentáciu.
+- `docs/img/social-preview.png`, obrázok 1280×640 pre zdieľanie na sociálnych sieťach.
+
+### Zmenené
+
+- Meno autora v `LICENSE` a v README je „Slavoj SANTA Hruska (santa77)“.
+
 ## [0.3.0] - 2026-11-30
 
 ### Pridané
